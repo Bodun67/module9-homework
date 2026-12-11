@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Кишеньковий бюджет — простий облік щоденних витрат">
+  <title>Кишеньковий бюджет</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="Кишеньковий бюджет — на головну">
+        <span class="brand-mark" aria-hidden="true">₴</span>
+        <span>Кишеньковий <strong>бюджет</strong></span>
+      </a>
+      <nav class="topnav" aria-label="Навігація сторінкою">
+        <a class="nav-link active" href="#overview">Огляд</a>
+        <a class="nav-link" href="#add-expense">Додати витрату</a>
+        <a class="nav-link" href="#history">Історія</a>
+      </nav>
+      <div class="local-badge"><span aria-hidden="true"></span> Дані у цьому браузері</div>
+    </header>
+
+    <main id="top">
+      <section class="hero" id="overview">
+        <div>
+          <p class="eyebrow">ПРОСТИЙ ОБЛІК ЩОДНЯ</p>
+          <h1>Твої витрати,<br><span>під контролем.</span></h1>
+          <p class="hero-copy">Записуй покупки й одразу бач загальну картину бюджету.</p>
+        </div>
+        <div class="hero-stamp" aria-hidden="true"><div>₴</div><span>гривня за гривнею</span></div>
+      </section>
+
+      <section class="summary-grid" aria-label="Підсумки витрат">
+        <article class="summary-card total-card">
+          <div class="summary-top"><span>Усього за період</span><span class="summary-icon">↗</span></div>
+          <strong class="summary-value" id="totalAmount">0,00 ₴</strong>
+          <span class="summary-note" id="periodLabel">Поточний місяць</span>
+        </article>
+        <article class="summary-card">
+          <div class="summary-top"><span>Кількість записів</span><span class="summary-icon violet">▤</span></div>
+          <strong class="summary-value" id="expenseCount">0</strong>
+          <span class="summary-note">за обраний період</span>
+        </article>
+        <article class="summary-card">
+          <div class="summary-top"><span>Найбільша категорія</span><span class="summary-icon amber">◉</span></div>
+          <strong class="summary-value category-value" id="topCategory">—</strong>
+          <span class="summary-note" id="topCategoryAmount">Поки немає витрат</span>
+        </article>
+      </section>
+
+      <section class="panel add-panel" id="add-expense">
+        <div class="panel-heading">
+          <div><p class="eyebrow">НОВИЙ ЗАПИС</p><h2>Додати витрату</h2></div>
+          <span class="panel-spark" aria-hidden="true">✳</span>
+        </div>
+        <form id="expenseForm" novalidate>
+          <div class="field full-field">
+            <label for="expenseTitle">Назва витрати</label>
+            <input id="expenseTitle" name="title" type="text" maxlength="70" placeholder="Наприклад, кава" autocomplete="off" aria-describedby="titleError">
+            <small class="field-error" id="titleError"></small>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="expenseAmount">Сума, ₴</label>
+              <input id="expenseAmount" name="amount" type="number" min="0.01" step="0.01" inputmode="decimal" placeholder="0,00" aria-describedby="amountError">
+              <small class="field-error" id="amountError"></small>
+            </div>
+            <div class="field">
+              <label for="expenseCategory">Категорія</label>
+              <select id="expenseCategory" name="category">
+                <option value="Їжа">Їжа</option><option value="Транспорт">Транспорт</option><option value="Покупки">Покупки</option><option value="Інше">Інше</option>
+              </select>
+              <small class="field-error" id="categoryError"></small>
+            </div>
+          </div>
+          <button class="primary-button" type="submit"><span aria-hidden="true">＋</span> Додати витрату</button>
+          <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+
+      <section class="panel history-panel" id="history">
+        <div class="panel-heading history-heading">
+          <div><p class="eyebrow">ІСТОРІЯ</p><h2>Останні витрати</h2></div>
+          <button class="text-button" type="button" id="clearAllButton">Очистити всі</button>
+        </div>
+        <div class="filters" aria-label="Пошук і фільтри">
+          <label class="search-field"><span aria-hidden="true">⌕</span><input id="searchInput" type="search" placeholder="Знайти витрату..." aria-label="Пошук за назвою"></label>
+          <label class="select-filter"><span class="sr-only">Фільтр категорії</span><select id="categoryFilter"><option value="all">Усі категорії</option><option>Їжа</option><option>Транспорт</option><option>Покупки</option><option>Інше</option></select></label>
+          <label class="date-filter"><span class="sr-only">Початок періоду</span><input id="dateFrom" type="date" aria-label="Початок періоду"></label>
+          <label class="date-filter"><span class="sr-only">Кінець періоду</span><input id="dateTo" type="date" aria-label="Кінець періоду"></label>
+        </div>
+        <div class="category-chips" id="categoryTotals" aria-label="Суми за категоріями"></div>
+        <div class="expense-list" id="expenseList" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <span class="empty-icon" aria-hidden="true">₴</span>
+          <h3 id="emptyTitle">Поки немає витрат</h3>
+          <p id="emptyCopy">Додай перший запис у форму вище — і тут з’явиться твоя історія.</p>
+        </div>
+        <p class="storage-error" id="storageError" role="alert" hidden></p>
+        <div class="history-footer"><span id="visibleCount">0 записів</span><button id="loadDemoButton" class="demo-button" type="button">Демо-дані</button></div>
+      </section>
+      <p class="privacy-note"><span aria-hidden="true">◈</span> Записи зберігаються лише в LocalStorage цього браузера.</p>
+    </main>
+  </div>
+
+  <dialog id="confirmDialog" class="confirm-dialog" aria-labelledby="dialogTitle" aria-describedby="dialogText">
+    <div class="dialog-icon" aria-hidden="true">!</div>
+    <h2 id="dialogTitle">Видалити витрату?</h2>
+    <p id="dialogText">Цю дію не можна скасувати.</p>
+    <div class="dialog-actions"><button type="button" id="cancelDelete" class="secondary-button">Скасувати</button><button type="button" id="confirmDelete" class="danger-button">Видалити</button></div>
+  </dialog>
+</body>
+</html>
