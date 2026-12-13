@@ -6,8 +6,8 @@
 ## Що всередині
 
 - [`DATA_MODEL.md`](DATA_MODEL.md) — сутності MVP, поля, типи, TypeScript-інтерфейс, приклади та ER-діаграма Mermaid.
-- [`ACCEPTANCE_CRITERIA.md`](ACCEPTANCE_CRITERIA.md) — конкретні критерії Given–When–Then з ID AC01–AC18.
-- [`TASKS.md`](TASKS.md) — 12 послідовних задач для Cursor Agent із залежностями, критеріями, перевіркою та назвами комітів.
+- [`ACCEPTANCE_CRITERIA.md`](ACCEPTANCE_CRITERIA.md) — 21 конкретний критерій Given–When–Then з ID AC01–AC21.
+- [`TASKS.md`](TASKS.md) — 13 послідовних задач для Cursor Agent із залежностями, критеріями, перевіркою та назвами комітів.
 - [`PROTOTYPE_PROMPTS.md`](PROTOTYPE_PROMPTS.md) — початковий промпт, три промпти покращення та короткий звіт про прототип.
 - [`prototype/index.html`](prototype/index.html) — інтерактивний адаптивний прототип.
 - [`prototype/screenshots/`](prototype/screenshots/) — скриншоти основних станів прототипу.
