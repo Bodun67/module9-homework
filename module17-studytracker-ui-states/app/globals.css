@@ -1,0 +1,60 @@
+* { box-sizing: border-box; }
+body { margin: 0; color: #172b40; background: #f4f7fb; font-family: Arial, Helvetica, sans-serif; }
+.site-header, .page-content { width: min(100% - 36px, 1080px); margin: 0 auto; }
+.site-header { padding: 20px 0 16px; border-bottom: 1px solid #dce4ed; }
+.brand { margin: 0 0 15px; font-size: 20px; }
+.site-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.site-nav a { padding: 9px 13px; border-radius: 12px; color: #536a82; text-decoration: none; }
+.site-nav a:hover, .site-nav a[aria-current="page"] { background: #dff2eb; color: #087b62; font-weight: 700; }
+.page-content { padding: 35px 0 60px; }
+.page-intro { margin-bottom: 25px; }
+.page-intro h1 { margin: 0 0 9px; font-size: clamp(32px, 5vw, 44px); letter-spacing: -.04em; }
+.eyebrow { margin: 0 0 10px; color: #098468; font-size: 12px; font-weight: 800; letter-spacing: .15em; }
+.muted { color: #72859a; }
+.ui-card { border: 1px solid #e0e7ef; border-radius: 20px; background: #fff; box-shadow: 0 8px 24px rgb(29 56 82 / 4%); }
+.week-card { padding: 24px; margin-bottom: 22px; background: #172c43; color: #fff; }
+.card-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.card-heading h2, .lesson-form-card h2 { margin: 0; font-size: 20px; }
+.card-heading > span:not(.muted) { display: grid; width: 38px; height: 38px; place-items: center; border-radius: 12px; background: #244660; color: #91e1c6; font-size: 22px; }
+.weekly-total { margin: 23px 0 5px; font-size: 42px; font-weight: 800; letter-spacing: -.04em; }
+.weekly-total small { font-size: 16px; font-weight: 600; letter-spacing: 0; }
+.week-card .muted { margin: 0; color: #bfd0df; }
+.sessions-section { margin-top: 28px; }
+.sessions-section > .card-heading { margin-bottom: 14px; }
+.session-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.session-card { display: flex; min-height: 174px; flex-direction: column; align-items: flex-start; padding: 19px; }
+.session-subject { padding: 6px 10px; border-radius: 99px; background: #e3f4ee; color: #087b62; font-size: 12px; font-weight: 700; }
+.session-card h3 { margin: 15px 0 7px; font-size: 18px; }
+.session-card .muted { margin: 0; font-size: 13px; }
+.session-duration { margin-top: auto; padding-top: 18px; }
+.dashboard-states { min-height: 440px; }
+.loading-card { overflow: hidden; }
+.skeleton { display: block; border-radius: 9px; background: linear-gradient(90deg, #e8edf3 20%, #f5f7fa 38%, #e8edf3 60%); background-size: 200% 100%; animation: shimmer 1.35s ease-in-out infinite; }
+.week-card .skeleton { background: linear-gradient(90deg, #29435d 20%, #3a526a 38%, #29435d 60%); background-size: 200% 100%; }
+.skeleton-heading { display: flex; align-items: center; justify-content: space-between; }
+.skeleton-label { width: 118px; height: 15px; }
+.skeleton-icon { width: 38px; height: 38px; border-radius: 12px; }
+.skeleton-total { width: 210px; max-width: 60%; height: 42px; margin: 24px 0 12px; }
+.skeleton-caption { width: 250px; max-width: 82%; height: 13px; }
+.skeleton-session-title { width: 80%; height: 21px; margin: 23px 0 11px; }
+.skeleton-session-line { width: 90%; height: 12px; margin-bottom: 9px; }
+.skeleton-session-line--short { width: 48%; }
+@keyframes shimmer { to { background-position: -200% 0; } }
+.state-card { display: flex; min-height: 265px; flex-direction: column; align-items: center; justify-content: center; padding: 28px; text-align: center; }
+.state-icon { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 16px; background: #e5f4ef; color: #087b62; font-size: 25px; font-weight: 700; }
+.error-state .state-icon { background: #fff0ed; color: #c3483b; }
+.state-card h2 { margin: 15px 0 7px; font-size: 21px; }
+.state-card p { margin: 0 0 18px; max-width: 420px; color: #72859a; line-height: 1.5; }
+.ui-button { display: inline-flex; min-height: 44px; align-items: center; justify-content: center; padding: 0 17px; border: 0; border-radius: 12px; cursor: pointer; font: inherit; font-weight: 700; text-decoration: none; }
+.ui-button--primary { background: #0b8064; color: #fff; }
+.ui-button--primary:hover { background: #076b53; }
+.ui-button--secondary { background: #e5f4ef; color: #087b62; }
+.lesson-form-card { padding: 24px; margin-top: 35px; scroll-margin-top: 18px; }
+.lesson-form-card h2 { margin-bottom: 19px; }
+.lesson-form { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.lesson-form label { display: flex; flex-direction: column; gap: 7px; color: #4d6178; font-size: 14px; font-weight: 700; }
+.lesson-form input, .lesson-form select { min-height: 44px; padding: 0 12px; border: 1px solid #dce5ef; border-radius: 10px; background: #fff; color: #172b40; font: inherit; }
+.lesson-form button { grid-column: 1 / -1; justify-self: start; }
+.placeholder-block { margin-top: 16px; padding: 16px; border: 1px dashed #8b95a7; }
+@media (max-width: 720px) { .session-grid { grid-template-columns: 1fr; } .session-card { min-height: 150px; } .lesson-form { grid-template-columns: 1fr; } .lesson-form button { grid-column: auto; } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; } }
