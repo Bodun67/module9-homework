@@ -12,6 +12,8 @@
 - Підготовлено базовий маршрут `/`, layout і мінімальні стилі.
 - Додано команди запуску, build, lint і typecheck.
 - Ведеться журнал агента `docs/AGENT_LOG.md`; у ньому чесно зазначено, що задачу тут виконував Codex, а не Claude Code.
+- Підготовлено проектний `.mcp.json` без секретів, SQL-міграцію `expenses` і наступну задачу T02 з TypeScript-моделлю.
+- Додано два Playwright тести для критеріїв AC22 і AC23.
 
 ### Запуск
 
@@ -26,6 +28,7 @@ npm run dev
 npm run build
 npm run lint
 npm run typecheck
+npx playwright test
 ```
 
 ### Документи
@@ -36,6 +39,9 @@ npm run typecheck
 - [`ACCEPTANCE_CRITERIA.md`](docs/ACCEPTANCE_CRITERIA.md)
 - [`TASKS.md`](docs/TASKS.md)
 - [`AGENT_LOG.md`](docs/AGENT_LOG.md)
+- [`SUPABASE_SETUP.md`](docs/SUPABASE_SETUP.md)
+
+У `.mcp.json` треба вставити Project ID dev-проєкту. Міграцію не застосовано; SQL очікує перегляду та окремого підтвердження.
 
 ### Відповідність завданню
 
