@@ -1,7 +1,6 @@
-# Домашнє завдання — Модуль 15
-## CLAUDE.md і перша задача: Кишеньковий бюджет
+# Навчальний проєкт — Кишеньковий бюджет
 
-Це окремий Next.js + TypeScript каркас підсумкового проєкту та результат задачі T01 з `docs/TASKS.md`.
+Next.js + TypeScript застосунок для демонстрації структури екранів, спільних компонентів, централізованих тестових даних, фільтрації та валідації форми.
 
 **GitHub:** https://github.com/Bodun67/module9-homework/tree/main/module15-claude-code
 
@@ -14,6 +13,9 @@
 - Ведеться журнал агента `docs/AGENT_LOG.md`; у ньому чесно зазначено, що задачу тут виконував Codex, а не Claude Code.
 - Підготовлено проектний `.mcp.json` без секретів, SQL-міграцію `expenses` і наступну задачу T02 з TypeScript-моделлю.
 - Додано два Playwright тести для критеріїв AC22 і AC23.
+- Додано Screen Map, форму витрати за специфікацією і демонстраційні дані у `lib/data.ts`.
+- Додано спільні `Card`, `Button`, `EmptyState`, пошук, категорійний фільтр та порожній стан без збігів.
+- Додано перевірки форми й навігації у Playwright.
 
 ### Запуск
 
@@ -40,9 +42,17 @@ npx playwright test
 - [`TASKS.md`](docs/TASKS.md)
 - [`AGENT_LOG.md`](docs/AGENT_LOG.md)
 - [`SUPABASE_SETUP.md`](docs/SUPABASE_SETUP.md)
+- [`PROJECT_DESIGN.md`](docs/PROJECT_DESIGN.md)
+- [`FORMS.md`](docs/FORMS.md)
+
+### Скріншоти
+
+- [`01-dashboard.png`](docs/design/01-dashboard.png) — основний екран на комп'ютері.
+- [`02-empty-filter.png`](docs/design/02-empty-filter.png) — повідомлення, коли фільтр не знайшов записів.
+- [`03-mobile.png`](docs/design/03-mobile.png) — адаптивний екран смартфона.
 
 У `.mcp.json` треба вставити Project ID dev-проєкту. Міграцію не застосовано; SQL очікує перегляду та окремого підтвердження.
 
 ### Відповідність завданню
 
-Виконано лише T01 — підготовлено app shell. Форма витрат, LocalStorage та інші функції залишені для наступних задач плану.
+Поточна версія працює на тестових даних із `lib/data.ts`. Дані, додані формою, зберігаються в стані сторінки до перезавантаження; БД і LocalStorage ще не підключені.
